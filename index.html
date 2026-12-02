@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='black'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='white'%3EM1%3C/text%3E%3C/svg%3E">
 <title>Mess1ah Barber Studio, barbería en Cerdanyola del Vallès (boceto)</title>
 <meta name="description" content="Barbería para hombres y niños en Carrer de les Escoles, Cerdanyola del Vallès. Boceto web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +18,9 @@
   --lado:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--ancho:1160px;--cab:64px;
   --ease:cubic-bezier(.23,1,.32,1)}
 *,*::before,*::after{box-sizing:border-box}
-html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:rgba(166,166,166,.35)}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:rgba(166,166,166,.35);scroll-padding-top:var(--cab);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+main section[id]{scroll-margin-top:calc(-1 * var(--cab))}
+p,dd,li span{text-wrap:pretty}
 body{margin:0;background:var(--negro);color:var(--blanco);font:400 1rem/1.6 var(--texto);overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
 ul{list-style:none}
@@ -28,14 +31,15 @@ a{color:inherit;text-underline-offset:5px}
 button{font:inherit;color:inherit;cursor:pointer}
 img{display:block;max-width:100%}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+:focus-visible{outline:2px solid var(--blanco);outline-offset:3px}
+.claro :focus-visible{outline-color:var(--negro)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .saltar{position:absolute;left:12px;top:-90px;z-index:60;padding:12px 16px;background:#fff;color:#000}
 .saltar:focus-visible{top:12px}
 .caja{width:min(var(--ancho),100% - 2 * var(--lado));margin-inline:auto}
 .seccion{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 0}
 .claro{background:var(--papel);color:var(--negro)}
-.pc{display:inline-block;padding:1px 6px;border:1px dashed currentColor;font:500 .8125rem/1.4 var(--texto);letter-spacing:.02em;text-transform:none;white-space:nowrap;opacity:.8;vertical-align:middle}
+.pc{display:inline-block;padding:1px 6px;border:1px dashed currentColor;font:500 .8125rem/1.4 var(--texto);letter-spacing:.02em;text-transform:none;max-width:100%;opacity:.8;vertical-align:middle}
 
 /* Botones y enlaces */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:1px solid currentColor;background:transparent;font:600 .9375rem/1.2 var(--titulo);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center;transition:background-color .16s ease,color .16s ease,transform .14s var(--ease)}
@@ -51,7 +55,6 @@ img{display:block;max-width:100%}
   .claro .btn:hover{background:var(--negro);border-color:var(--negro);color:var(--blanco)}
   .claro .lleno:hover{background:transparent;color:var(--negro)}
   .enlace:hover{text-decoration-thickness:2px}
-  .foto:hover img{transform:scale(1.03)}
 }
 
 /* Las dos reglas del logo, usadas como sistema */
@@ -79,7 +82,8 @@ img{display:block;max-width:100%}
   .js .boton-menu{display:none}
   .menu{display:flex;gap:28px;margin-left:auto}
   .menu a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem}
-  .menu a:hover{text-decoration:underline}
+  @media (hover:hover){.menu a:hover{text-decoration:underline}}
+  .menu a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
   .reserva-cab{display:inline-flex;min-height:44px;padding:8px 18px;font-size:.8125rem;margin-left:20px}
 }
 
@@ -130,9 +134,7 @@ img{display:block;max-width:100%}
 .capitulos{position:relative}
 .lienzo{position:sticky;top:0;height:100svh;overflow:hidden}
 .lienzo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path .8s var(--ease),transform 1.2s var(--ease)}
-.lienzo img.activa,.lienzo img.antes{clip-path:inset(0)}
-.lienzo img.activa{transform:none;z-index:2}
-.lienzo img.antes{z-index:1}
+.lienzo img.vista{clip-path:inset(0);transform:none}
 .lienzo::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(transparent 30%,rgba(0,0,0,.88) 82%)}
 .pasos{position:relative;z-index:4;margin-top:-100svh}
 .paso{min-height:100svh;display:flex;align-items:flex-end;padding-bottom:max(110px,12svh)}
@@ -141,6 +143,12 @@ img{display:block;max-width:100%}
 .paso p{margin-top:14px;font-size:1.0625rem}
 .paso .precio{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px;font:600 2rem var(--titulo)}
 .paso .precio small{font:400 .9375rem var(--texto)}
+/* El afeitado es un bodegon apaisado: en vertical se ve mas entero si no ocupa todo el alto */
+@media (max-width:999px) and (orientation:portrait){
+  .lienzo img:last-child{height:64%;object-position:42% 50%!important}
+  .lienzo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 42%,#000 64%);opacity:0;transition:opacity .8s var(--ease)}
+  .lienzo:has(img:last-child.vista)::before{opacity:1}
+}
 @media (min-width:1000px){
   .lienzo::after{background:linear-gradient(90deg,rgba(0,0,0,.92) 26%,transparent 68%)}
   .paso{align-items:center;padding-bottom:0}
@@ -151,10 +159,9 @@ img{display:block;max-width:100%}
 .grupos{display:grid;gap:40px;margin-top:56px}
 @media (min-width:800px){.grupos{grid-template-columns:1fr 1fr;gap:56px 80px}}
 .grupo h3{padding-bottom:12px;border-bottom:2px solid var(--blanco)}
-.grupo li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 8px;border-bottom:1px solid var(--carbon);transition:background-color .16s ease}
+.grupo li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 8px;border-bottom:1px solid var(--carbon)}
 .grupo li span:nth-child(2){font:600 1.125rem var(--titulo);font-variant-numeric:tabular-nums;white-space:nowrap}
 .grupo li small{color:var(--gris)}
-@media (hover:hover) and (pointer:fine){.grupo li:hover{background:#151515}}
 .aviso{margin-top:20px;text-align:center;color:var(--gris);font-size:.875rem}
 .centro{justify-content:center}
 
@@ -162,8 +169,6 @@ img{display:block;max-width:100%}
 .opiniones .caja{display:grid;gap:40px;align-items:center}
 .opiniones .caja{max-width:720px;text-align:center}
 .opiniones .acciones{justify-content:center}
-.foto{overflow:hidden;aspect-ratio:3/2}
-.foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:transform .5s var(--ease)}
 .nota{font:500 clamp(6rem,20vw,13rem)/1 var(--titulo);padding:.1em 0}
 
 /* 6. Cierre y pie */
@@ -179,7 +184,8 @@ dialog{width:min(560px,100% - 40px);max-height:85vh;overscroll-behavior:contain;
 dialog::backdrop{background:rgba(0,0,0,.85)}
 dialog h2{font-size:1.5rem}
 dialog p{margin-top:16px}
-@starting-style{dialog[open]{opacity:0;transform:scale(.96)}}
+@starting-style{dialog[open]{opacity:0}}
+@media (prefers-reduced-motion:no-preference){@starting-style{dialog[open]{transform:scale(.98)}}}
 
 .barra{position:fixed;inset:auto 0 0;z-index:30;display:flex;gap:12px;padding:12px var(--lado) calc(12px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid var(--carbon);transform:translateY(100%);visibility:hidden;transition:transform .25s var(--ease),visibility 0s .25s}
 .barra.visible{transform:none;visibility:visible;transition:transform .25s var(--ease)}
@@ -193,6 +199,17 @@ dialog p{margin-top:16px}
   .portada p{display:none}
   .portada .acciones{margin-top:14px;gap:8px}
   .portada .btn{min-height:46px}
+  .paso{padding-top:var(--cab);padding-bottom:90px}
+  .paso h2{font-size:1.5rem}
+  .paso p{margin-top:8px;font-size:.9375rem}
+  .paso .precio{margin-top:10px;font-size:1.5rem}
+}
+@media (max-width:359px){.barra{gap:8px}.barra .btn{padding:8px 14px;font-size:.8125rem;letter-spacing:.06em}}
+
+/* Entradas al bajar: una vez, escalonadas */
+@media (prefers-reduced-motion:no-preference){
+  .rev{transition:opacity .5s ease-out,transform .5s var(--ease),filter .5s ease-out;transition-delay:var(--d,0s)}
+  .rev:not(.visto):not(:focus-within){opacity:0;transform:translateY(12px);filter:blur(4px)}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -200,9 +217,9 @@ dialog p{margin-top:16px}
   .portada .fondo{animation:none}
   .pieza,.nom,.entra,.menu a{animation-name:aparecer!important}
   .lienzo img{transform:none;transition:none}
-  .reglas::before,.reglas::after,.barra,.btn,.foto img{transition:none}
+  .reglas::before,.reglas::after,.barra,.btn{transition:none}
 }
-.aviso-boceto{position:absolute;top:var(--cab);left:0;right:0;z-index:5;margin:0;padding:6px var(--lado);background:#fff;color:#000;font:500 .8125rem/1.4 var(--texto);text-align:center}
+.aviso-boceto{display:block!important;max-width:none!important;position:absolute;top:var(--cab);left:0;right:0;z-index:5;margin:0;padding:6px var(--lado);background:#fff;color:#000;font:500 .8125rem/1.4 var(--texto);text-align:center}
 .portada{padding-top:calc(var(--cab) + 36px)!important}
 </style>
 </head>
@@ -267,7 +284,7 @@ dialog p{margin-top:16px}
 
 <section class="capitulos" id="servicios" aria-label="Servicios destacados">
   <div class="lienzo" aria-hidden="true">
-    <img class="activa" data-foto="F2" alt="" width="1280" height="853" style="object-position:55% 50%">
+    <img class="vista" data-foto="F2" alt="" width="1280" height="853" style="object-position:55% 50%">
     <img data-foto="F3" alt="" width="1280" height="853" style="object-position:62% 50%">
     <img data-foto="F4" alt="" width="1280" height="853" style="object-position:48% 50%">
   </div>
@@ -398,16 +415,39 @@ dialog p{margin-top:16px}
   }, { threshold: 0.35 });
   document.querySelectorAll('.trazo').forEach(function (t) { trazos.observe(t); });
 
+  // Entradas al bajar
+  var entradas = new IntersectionObserver(function (l) {
+    l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); entradas.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  ['.datos > div', '.visita .acciones', '.paso .caja > div > *', '.grupo', '.opiniones .caja > div > p', '.opiniones .acciones', '.cierre h2', '.cierre .acciones'].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el, n) {
+      var orden = sel.indexOf('>') > 0 || sel === '.grupo' ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      el.style.setProperty('--d', (Math.min(orden, 3) * 0.1) + 's');
+      el.classList.add('rev');
+      entradas.observe(el);
+    });
+  });
+
+  // Menú: marca la sección que se está viendo
+  var enlaces = document.querySelectorAll('.menu a');
+  var seccion = new IntersectionObserver(function (l) {
+    l.forEach(function (e) {
+      enlaces.forEach(function (a) {
+        if (a.getAttribute('href') !== '#' + e.target.id) return;
+        if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  ['visita', 'servicios', 'carta', 'opiniones'].forEach(function (id) { seccion.observe(document.getElementById(id)); });
+
   // Tres servicios: cambia la foto según el texto que está en el centro
   var fotos = document.querySelectorAll('.lienzo img');
   var pasos = Array.prototype.slice.call(document.querySelectorAll('.paso'));
-  var actual = 0;
   var cambio = new IntersectionObserver(function (l) {
     l.forEach(function (e) {
+      if (!e.isIntersecting) return;
       var i = pasos.indexOf(e.target);
-      if (!e.isIntersecting || i === actual) return;
-      fotos.forEach(function (f, n) { f.classList.toggle('antes', n === actual); f.classList.toggle('activa', n === i); });
-      actual = i;
+      fotos.forEach(function (f, n) { f.classList.toggle('vista', n <= i); });
     });
   }, { rootMargin: '-50% 0px -50% 0px' });
   pasos.forEach(function (p) { cambio.observe(p); });
